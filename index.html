@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novena de Whisky</title>
+<meta name="claude:search" content="Página compañera de una caja de nueve single malts, uno por noche del 16 al 24 de diciembre. Abre con una guía de cómo empezar, con una animación del whisky cayendo en la copa y ocho pasos para servir y catar. Cada noche es una postal crema con franja de color, su frase, sus datos y una rueda de sabores para nariz, boca y final, con un spoiler de lo que suele encontrar la gente.">
+<meta name="description" content="Nueve single malts, uno por noche, del 16 al 24 de diciembre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet host at the table — warm, brief, never selling.
+   IDEA: the nine tasting postcards from the box, laid out on a dark table at night.
+   PICTURE: each night is its postcard — cream card, label-colour strip, the flavour wheel drawn on it.
+   COLOUR and TYPE: night table #16110D, card cream #F2E9D8, ink #2A1D14, each night's label colour; Fraunces + IBM Plex Mono, as printed.
+   LAYOUT: one column of postcards; the back of each card folds open; the wheel sits at the foot of the card. */
+:root{color-scheme:dark;--bg:#16110D;--cream:#F2EADB;--muted:#B9AC97;--gold:#D9A04E;--card:#F2E9D8;--ink:#2A1D14;--soft:#5A4632;--frame:#C9BBA2;--tint:#E9DDC8;--num:#9E2F2B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.55 "Fraunces",Georgia,serif;font-optical-sizing:auto;overflow-x:clip}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+a{color:inherit}button{font:inherit;color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:720px;margin:0 auto;padding:36px max(5vw,18px) 10px}
+.top .mono{color:var(--gold)}
+h1{font-size:clamp(46px,12vw,76px);line-height:.98;margin:14px 0 10px;font-weight:400;letter-spacing:-.02em;font-variation-settings:"opsz" 144;text-wrap:balance}
+.sub{font-size:21px;font-style:italic;font-weight:300;color:#E8DCC6;margin:0 0 18px}
+.lede{color:var(--muted);margin:0 0 14px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#E8DCC6}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:8px}
+.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font:500 12px "IBM Plex Mono",monospace;margin-top:2px}
+.tonight{margin:18px 0 0}
+.tonight a{display:inline-block;padding:10px 16px;border-radius:999px;background:var(--gold);color:#16110D;text-decoration:none;font-weight:500}
+.tonight span{color:var(--muted);font-style:italic}
+.nav{position:sticky;top:0;z-index:5;background:rgba(22,17,13,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(242,234,219,.12);margin-top:22px}
+.nav .scroll{display:flex;gap:6px;max-width:720px;margin:0 auto;padding:8px max(5vw,14px);overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:8px;text-decoration:none;font-weight:600;font-size:18px;color:#FBF3E6}
+.nav a.g{width:auto;padding:0 14px;border:1px solid var(--gold);color:var(--gold);font-weight:500;font-size:16px}
+.nav a.today{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+</style>
+<header class="top">
+ <div class="mono">@whiskybogota2.0 · Primera edición</div>
+ <h1>Novena de Whisky</h1>
+ <p class="sub">Nueve single malts, uno por noche, del 16 al 24 de diciembre.</p>
+ <p class="lede">Para los curiosos: cómo empezar, las nueve tarjetas de la caja y una rueda para anotar lo que sientes. No hay respuestas correctas.</p>
+ <p class="tonight" id="tonight"></p>
+</header>
+<nav class="nav" aria-label="Noches"><div class="scroll" id="nav"></div></nav>
+<style>
+.guide{max-width:720px;margin:0 auto;padding:26px max(5vw,18px) 6px;scroll-margin-top:72px}
+.guide h2{font-size:clamp(30px,7vw,40px);font-weight:400;line-height:1.05;margin:0 0 6px;color:var(--cream)}
+.guide .intro{color:var(--muted);margin:0 0 16px}
+.film{position:relative;max-width:440px;margin:0 auto 6px;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5);aspect-ratio:4/5;background:#140d08}
+.film video,.film img{display:block;width:100%;height:100%;object-fit:cover}
+.film figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 12px;background:linear-gradient(180deg,rgba(10,6,4,0),rgba(10,6,4,.85));color:#F2EADB;font-style:italic;font-size:16px}
+.note{max-width:440px;margin:0 auto 18px;color:var(--muted);font-size:13px;text-align:center}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
+.how li{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:12px 0;border-top:1px solid rgba(242,234,219,.12)}
+.how li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font:500 13px "IBM Plex Mono",monospace;margin-top:2px}
+.how b{display:block;font-weight:500;color:var(--cream);font-size:19px;margin-bottom:2px}
+.how span{color:#D8CEBC}
+.tips{margin:18px 0 0;padding:16px 18px;border-radius:6px;background:rgba(242,234,219,.06);border:1px solid rgba(242,234,219,.12)}
+.tips .mono{color:var(--gold);display:block;margin-bottom:8px}
+.tips ul{margin:0;padding-left:18px;color:#D8CEBC}
+.tips li{margin:0 0 6px}
+</style>
+<section class="guide" id="como-empezar">
+ <h2>Cómo empezar</h2>
+ <p class="intro">Cinco minutos cada noche. No hace falta saber de whisky.</p>
+ <figure class="film">
+  <video id="pour" src="pour.mp4" poster="pour-poster.jpg" muted loop playsinline preload="metadata" aria-label="Animación: un frasco de 50 ml sirve whisky en la copa de cata"></video>
+  <figcaption>Media porción, unos 25 ml, es la medida justa para la copa.</figcaption>
+ </figure>
+ <p class="note">Animación 3D de referencia.</p>
+ <ol class="how">
+  <li><div><b>Busca el frasco de la noche</b><span>Cada frasco tiene su número; su tarjeta lleva la misma fecha.</span></div></li>
+  <li><div><b>Ábrelo</b><span>Retira la cápsula negra con cuidado, tirando de ella o cortándola, y desenrosca la tapa.</span></div></li>
+  <li><div><b>Sirve la mitad</b><span>Unos 25 ml en la copa. La otra mitad queda para un segundo sorbo o para comparar con otra noche: tapa bien el frasco.</span></div></li>
+  <li><div><b>Espera dos minutos</b><span>Mira el color contra la luz. Un poco de aire le abre los aromas.</span></div></li>
+  <li><div><b>Huele con calma</b><span>Acerca la nariz despacio, con la boca entreabierta. Si el alcohol pica, aléjate un poco y vuelve.</span></div></li>
+  <li><div><b>Un sorbo pequeño, y luego otro</b><span>Déjalo recorrer toda la boca antes de tragar. El segundo sorbo siempre dice más que el primero.</span></div></li>
+  <li><div><b>Unas gotas de agua, si quieres</b><span>Con una cucharita o un pitillo. Suelen abrir aromas, sobre todo en los de 46%.</span></div></li>
+  <li><div><b>Anota en la rueda</b><span>Toca lo que sientas en nariz, boca y final, y después mira el spoiler.</span></div></li>
+ </ol>
+ <div class="tips"><span class="mono">Para tener en cuenta</span>
+  <ul>
+   <li>¿Hielo? Si te gusta, adelante. Enfría y apaga aromas, así que prueba primero sin él.</li>
+   <li>Las noches 7 y 8 traen humo: dale dos sorbos antes de decidir.</li>
+   <li>Lava la copa solo con agua tibia y déjala secar boca abajo. El jabón perfumado se queda en el vidrio.</li>
+   <li>Guarda la caja lejos del sol y del calor.</li>
+  </ul></div>
+</section>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:6px max(3.5vw,10px) 30px}
+.pc{position:relative;background:var(--card);color:var(--ink);border-radius:4px;margin:22px 0;padding:12px 12px 12px 24px;scroll-margin-top:72px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.pc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--c);border-radius:4px 0 0 4px}
+.fr{border:1px solid var(--frame);padding:16px 16px 18px}
+.hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft)}
+.hd .n{color:var(--a)}
+.nm{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:16px 0 4px}
+.box{display:grid;place-items:center;width:58px;height:64px;border-radius:6px;background:var(--tint);color:var(--num);font-size:44px;line-height:1;font-weight:400}
+h2{font-size:clamp(24px,6vw,31px);line-height:1.08;margin:0;font-weight:500;text-wrap:balance}
+h2 em{font-weight:300}
+.spec{color:var(--soft);margin-top:6px;font-size:12px}
+.tag{font-style:italic;font-size:clamp(21px,5vw,25px);line-height:1.2;color:var(--a);margin:18px 0 10px}
+.rule{width:56px;height:2px;background:var(--a);margin:0 0 14px}
+.tx{margin:0}
+details.back{margin-top:16px;border-top:1px dashed var(--frame)}
+details.back summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--soft)}
+details.back summary::-webkit-details-marker{display:none}
+details.back summary::after{content:"↻";font-size:16px;color:var(--a)}
+details.back[open] summary::after{content:"↺"}
+.bk p{font-style:italic;margin:2px 0 14px}
+.bk hr{border:0;border-top:1px solid var(--frame);margin:0 0 12px}
+.notes{font-style:italic;font-size:19px;color:var(--a);margin:4px 0 12px}
+.data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+@media(min-width:560px){.data{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.data div{font-size:15px;line-height:1.3}
+@media(max-width:480px){main{padding:4px 6px 24px}.pc{padding:8px 8px 8px 20px}.fr{padding:14px 12px 16px}.wh .fig{margin:0 -8px}}
+.data .mono{display:block;color:var(--soft);font-size:12px;margin-bottom:3px}
+</style>
+<main id="nights"></main>
+
+<style>
+.wh{margin-top:16px;border-top:1px solid var(--frame);padding-top:12px}
+.wh>.mono{color:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 4px}
+.tabs button{min-height:44px;border-radius:6px;border:1px solid var(--frame);background:transparent;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#FBF3E6}
+.fig{max-width:420px;margin:0 auto}
+.fig svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.fig .sec{cursor:pointer}
+.fig .lbl{font:500 19px "Fraunces",Georgia,serif;fill:var(--ink)}
+.cap{min-height:3.1em;text-align:center;color:var(--soft);margin:0 6px 6px}
+.cap b{color:var(--ink);font-weight:600}
+.seg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:4px 0 8px}
+.seg .mono{color:var(--soft);margin-right:4px;font-size:12px}
+.seg button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--frame);background:transparent;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.seg button.ref{box-shadow:0 0 0 2px var(--c) inset}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.acts button{min-height:44px;padding:0 16px;border-radius:999px;border:1px dashed var(--a);background:transparent;cursor:pointer;color:var(--ink)}
+.acts button.clear{border:1px solid var(--frame);color:var(--soft)}
+.spoil{margin:12px 0 0;padding:12px 14px;border-radius:6px;background:var(--tint)}
+.spoil p{margin:0}
+.spoil .mono{display:block;color:var(--soft);font-size:12px;margin-bottom:4px}
+</style>
+
+<style>
+.foot{max-width:720px;margin:0 auto;padding:16px max(5vw,18px) 44px;color:var(--muted)}
+.foot h3{font-size:26px;margin:0 0 8px;font-weight:400;color:var(--cream)}
+.foot p{margin:0 0 12px}
+.foot .legal{font-size:14px;margin-top:18px}
+.foot .wa{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);text-decoration:none}
+</style>
+<footer class="foot">
+ <h3>Gracias por acompañarnos estas nueve noches.</h3>
+ <p>Curada en Bogotá por @whiskybogota2.0. Si quieres contarnos qué sentiste o tienes una pregunta, escríbenos.</p>
+ <p><a class="wa" href="https://wa.me/573107851565">WhatsApp · 310 785 1565</a></p>
+ <p class="legal">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad.</p>
+</footer>
+
+<script>
+{
+/* ===== CONTENIDO EDITABLE =====
+   Para cambiar textos, edita solo este bloque. Cada noche tiene:
+   n (número), c (color de la etiqueta), a (color de la frase), d (fecha corta), fecha,
+   casa, exp (expresión), frase, datos [edad, graduación, región, barrica],
+   frente y reverso (textos de la tarjeta), notas (la línea de notas de cata),
+   y el perfil: lo que suele sentir la gente en nariz, boca y final.
+   Los números del perfil van de 0 (nada) a 3 (mucho), en el orden de CATS. */
+const CATS=[
+ ["Fruta","manzana, pera, durazno, piña"],["Cítricos","naranja, mandarina, limón"],["Floral","flores, brezo, pasto, menta"],
+ ["Cereal","malta, galleta, pan, brioche"],["Miel","miel, vainilla, crema"],["Caramelo","toffee, caramelo, azúcar morena"],
+ ["Fruta seca","pasas, higos, ciruela"],["Chocolate","chocolate, cacao, café"],["Especias","canela, pimienta, nuez moscada, jengibre"],
+ ["Madera","roble, nuez, almendra"],["Humo","humo, turba, fogata"],["Mar","sal, algas, brisa marina"]];
+const NOCHES=[
+ {n:1,c:"#CF5F2A",a:"#B4452A",d:"Mié 16 dic",fecha:"Miércoles 16 de diciembre",casa:"Glenmorangie",exp:"The Original",frase:"Alambiques altos como jirafas",
+  datos:["12 años","40%","Highlands","Barrica de bourbon"],notas:"vainilla · mandarina · especia suave",
+  frente:"Que el trancón espere: ahora sí empieza nuestro diciembre. Un clásico de los single malts, sin afán de impresionar: vainilla, mandarina y una especia suave.",
+  reverso:"Sus alambiques, los más altos de Escocia, dan un destilado ligero y fresco, y la barrica de bourbon lo acompaña sin taparlo. Vuelve en las noches 4 y 9.",
+  nariz:{v:[2,3,2,1,2,0,0,0,0,0,0,0],t:"mandarina, durazno, vainilla, flores"},
+  boca:{v:[2,2,1,1,3,1,0,0,1,1,0,0],t:"vainilla, durazno, miel, especia suave",cuerpo:"Ligero"},
+  final:{v:[1,1,0,0,2,0,0,0,1,1,0,0],t:"limpio y suave: naranja y vainilla",largo:"Medio"}},
+ {n:2,c:"#6B1F2C",a:"#6B1F2C",d:"Jue 17 dic",fecha:"Jueves 17 de diciembre",casa:"Cardhu",exp:"12 Years Old",frase:"El corazón de Johnnie Walker",
+  datos:["12 años","40%","Speyside","Roble"],notas:"miel · cereal · malta dulce",
+  frente:"Si has tomado Johnnie Walker, algo te va a sonar. Un single malt sin acrobacias: miel, cereal y ese dulzor de malta que en Colombia conocemos bien.",
+  reverso:"La mujer de la bandera roja en la botella es Helen Cumming: la izaba si venían los recaudadores. Su nuera vendió los alambiques viejos a Glenfiddich; esa historia sigue en la noche 6.",
+  nariz:{v:[3,0,2,2,2,0,0,0,0,1,0,0],t:"pera, brezo, miel, nuez"},
+  boca:{v:[2,0,0,3,2,1,0,0,1,1,0,0],t:"malta, miel, pera, cereal dulce",cuerpo:"Ligero"},
+  final:{v:[0,0,0,1,1,0,0,0,1,1,1,0],t:"seco, con malta y un hilo de humo dulce",largo:"Corto"}},
+ {n:3,c:"#213F6E",a:"#213F6E",d:"Vie 18 dic",fecha:"Viernes 18 de diciembre",casa:"Arran",exp:"10 Years Old",frase:"46%, sin filtrar, color natural",
+  datos:["10 años","46%","Isla de Arran","Bourbon, final en jerez oloroso"],notas:"miel · vainilla · fruta tropical",
+  frente:"Mientras la construían, anidaron águilas reales en los riscos y tocó parar las obras. Abrió apenas en 1995, pero que sus 10 años no te engañen.",
+  reverso:"Sin filtrar en frío y a 46%: miel, vainilla y fruta tropical, con textura de crema. Si se enturbia con agua o hielo, es buena señal, no un defecto.",
+  nariz:{v:[3,2,0,1,2,0,1,0,1,0,0,0],t:"manzana verde, cítricos, vainilla, piña"},
+  boca:{v:[2,1,0,2,3,1,1,0,2,1,0,0],t:"miel, vainilla, fruta tropical, canela",cuerpo:"Medio"},
+  final:{v:[1,0,0,1,1,0,1,0,2,2,0,0],t:"roble suave, canela y algo de fruta seca",largo:"Medio"}},
+ {n:4,c:"#0F5546",a:"#0F5546",d:"Sáb 19 dic",fecha:"Sábado 19 de diciembre",casa:"Glenmorangie",exp:"Quinta Ruban",frase:"El paso por barricas de oporto",
+  datos:["14 años","46%","Highlands","Final en oporto"],notas:"chocolate · naranja · canela",
+  frente:"El mismo destilado de la noche 1, con diez años en bourbon y cuatro más en barricas de oporto. Si guardaste un sorbo de aquella noche, compáralos: la madera lo llevó al terreno de las especias.",
+  reverso:"Quinta es finca en portugués y ruban, rubí en gaélico. Chocolate, naranja y canela: si hay natilla en la mesa, este es su whisky.",
+  nariz:{v:[0,3,1,0,1,1,1,3,1,2,0,0],t:"chocolate amargo, naranja, nuez, un toque de menta"},
+  boca:{v:[0,2,0,0,1,1,2,3,2,2,0,0],t:"chocolate con naranja, nuez, fruta roja, especias",cuerpo:"Medio"},
+  final:{v:[0,1,0,0,0,1,1,2,2,2,0,0],t:"chocolate, naranja y nuez moscada",largo:"Largo"}},
+ {n:5,c:"#962A2A",a:"#962A2A",d:"Dom 20 dic",fecha:"Domingo 20 de diciembre",casa:"The Macallan",exp:"Double Cask",frase:"Doble jerez, fama de lujo",
+  datos:["12 años","40%","Speyside","Jerez, roble americano y europeo"],notas:"toffee · naranja confitada · pasas",
+  frente:"La botella de whisky más cara jamás subastada es un Macallan: más de dos millones de libras. ¿Vale la fama? Esa la decides tú.",
+  reverso:"Roble americano y europeo curado en jerez. Nariz de toffee, naranja confitada y vainilla; en boca, pasas, chocolate con leche y especia suave.",
+  nariz:{v:[0,2,0,0,2,3,1,0,0,1,0,0],t:"toffee, naranja confitada, vainilla"},
+  boca:{v:[0,1,0,0,1,2,3,2,2,1,0,0],t:"pasas, chocolate con leche, toffee, jengibre",cuerpo:"Medio"},
+  final:{v:[0,0,0,0,0,1,2,1,1,2,0,0],t:"fruta seca y roble dulce",largo:"Medio"}},
+ {n:6,c:"#4B2D22",a:"#4B2D22",d:"Lun 21 dic",fecha:"Lunes 21 de diciembre",casa:"Glenfiddich",exp:"Small Batch Reserve",frase:"El más maduro de la novena",
+  datos:["18 años","40%","Speyside","Jerez oloroso y bourbon"],notas:"manzana horneada · canela · roble",
+  frente:"Uno de los single malts más vendidos del mundo, en su versión de 18 años. ¿Recuerdas los alambiques de Cardhu de la noche 2? Con ellos, Glenfiddich destiló su primera gota en la Navidad de 1887.",
+  reverso:"Ninguna gota de este frasco tiene menos de 18 años. Jerez oloroso y bourbon le dan manzana horneada, canela y roble. Disfrútalo despacio.",
+  nariz:{v:[3,0,0,0,1,1,2,0,1,2,0,0],t:"manzana horneada, roble, fruta seca, mazapán"},
+  boca:{v:[2,2,0,0,1,2,2,0,3,2,0,0],t:"canela, naranja confitada, manzana caramelizada, roble",cuerpo:"Medio"},
+  final:{v:[1,0,0,0,0,1,1,0,2,3,0,0],t:"roble, especias y un dulzor que se queda",largo:"Largo"}},
+ {n:7,c:"#1E3B78",a:"#1E3B78",d:"Mar 22 dic",fecha:"Martes 22 de diciembre",casa:"Talisker",exp:"10 Years Old",frase:"Sal, mar y el primer humo",
+  datos:["10 años","45,8%","Isla de Skye","Roble americano"],notas:"sal · pimienta · fogata en la playa",
+  frente:"El primer humo de la novena, pero aquí mandan la sal y el mar. Déjalo un momento en la boca: la pimienta va apareciendo y se queda. Viene de la isla de Skye, y lo embotellan a un curioso 45,8%.",
+  reverso:"Robert Louis Stevenson, el de La isla del tesoro, lo nombró en un poema de 1880 entre los «reyes de los tragos». Casi 150 años después, sigue mereciendo el título.",
+  nariz:{v:[0,1,0,1,1,0,0,0,1,0,3,3],t:"humo, sal marina, algas, limón"},
+  boca:{v:[0,0,0,2,1,1,2,0,2,0,2,2],t:"fruta seca, malta, humo, pimienta",cuerpo:"Medio"},
+  final:{v:[0,0,0,0,1,0,0,0,3,0,2,2],t:"pimienta que crece, humo y sal",largo:"Largo"}},
+ {n:8,c:"#1F4E9B",a:"#1F4E9B",d:"Mié 23 dic",fecha:"Miércoles 23 de diciembre",casa:"Kilchoman",exp:"Machir Bay",frase:"Humo de verdad: dale chance",
+  datos:["Sin edad declarada","46%","Islay","Bourbon, toque de jerez"],notas:"limón · turba · textura densa",
+  frente:"La destilería más reciente de la caja: abrió en 2005, la primera nueva en Islay desde 1908. Es artesanal y de granja, y Machir Bay es la playa vecina.",
+  reverso:"No es solo la turba a 50 ppm: es joven, y en un whisky joven el humo todavía manda. Limón y una textura sorprendentemente densa. Para una noche fría, o mejor, una fogata.",
+  nariz:{v:[1,3,0,1,2,0,0,0,0,0,3,2],t:"turba, limón, vainilla, galleta, sal"},
+  boca:{v:[1,2,0,1,1,1,1,0,2,0,3,2],t:"turba, limón, pimienta, sal, algo de fruta tropical",cuerpo:"Denso"},
+  final:{v:[0,0,0,0,1,0,1,0,2,0,3,1],t:"humo de fogata, pimienta negra y un dulzor al fondo",largo:"Largo"}},
+ {n:9,c:"#C4882D",a:"#9C6418",d:"Jue 24 dic · Nochebuena",fecha:"Jueves 24 de diciembre",casa:"Glenmorangie",exp:"The Nectar",frase:"Dulce como la Nochebuena",
+  datos:["16 años","46%","Highlands","Bourbon y vino blanco dulce"],notas:"brioche · naranja en almíbar · panal de miel",
+  frente:"Nochebuena, y volvemos a casa: la destilería de las noches 1 y 4, ahora con 16 años. Pasó 14 en bourbon y dos más en barricas de cuatro vinos dulces: Sauternes, Monbazillac, Moscatel y Tokaji.",
+  reverso:"Brioche, naranja en almíbar y panal de miel. Sírvelo mientras esperan la medianoche y los regalos, y brinda por las nueve noches. Feliz Navidad.",
+  nariz:{v:[1,2,1,2,3,1,0,0,0,0,0,0],t:"panal de miel, brioche, naranja, albaricoque"},
+  boca:{v:[1,3,0,1,3,1,0,0,1,0,0,0],t:"naranja en almíbar, miel, brioche, especia suave",cuerpo:"Medio"},
+  final:{v:[0,1,0,1,2,1,0,0,1,1,0,0],t:"miel, naranja y una especia suave",largo:"Medio"}}
+];
+/* ===== FIN DEL CONTENIDO EDITABLE ===== */
+
+const FASES=[["nariz","Nariz"],["boca","Boca"],["final","Final"]];
+const NIVEL=["","poco","medio","mucho"];
+const LAB=["Edad","Graduación","Región","Barrica"];
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const KEY="novena-whisky-2026-v1";
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=n=>{S[n]=S[n]||{fase:"nariz",spoiler:false,nariz:Array(12).fill(0),boca:Array(12).fill(0),final:Array(12).fill(0),cuerpo:"",largo:""};return S[n]};
+const ui={};
+
+/* today, local date */
+const now=new Date(),y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
+const hoy=(y===2026&&m===11&&d>=16&&d<=24)?d-15:0;
+const tn=document.getElementById("tonight");
+if(hoy)tn.innerHTML=`<a href="#noche-${hoy}">Esta noche: noche ${hoy} →</a>`;
+else if(y===2026&&m===11&&d<16)tn.innerHTML="<span>La primera noche es el miércoles 16 de diciembre.</span>";
+else tn.innerHTML="<span>¡Feliz Navidad!</span>";
+
+document.getElementById("nav").innerHTML=`<a href="#como-empezar" class="g" aria-label="Cómo empezar">Guía</a>`+NOCHES.map(o=>`<a href="#noche-${o.n}" style="background:${o.c}" class="${o.n===hoy?"today":""}" aria-label="Noche ${o.n}">${o.n}</a>`).join("");
+
+document.getElementById("nights").innerHTML=NOCHES.map(o=>`
+<article class="pc" id="noche-${o.n}" style="--c:${o.c};--a:${o.a}">
+ <div class="fr">
+  <div class="hd mono"><span>Novena de Whisky</span><span class="n">Noche ${o.n} · ${esc(o.d)}</span></div>
+  <div class="nm"><div class="box">${o.n}</div>
+   <div><h2>${esc(o.casa)} <em>${esc(o.exp)}</em></h2><div class="spec mono">${esc(o.datos[0])} · ${esc(o.datos[1])} · ${esc(o.datos[2])}</div></div></div>
+  <p class="tag">${esc(o.frase)}</p><div class="rule"></div>
+  <p class="tx">${esc(o.frente)}</p>
+  <details class="back"><summary class="mono">Voltear la tarjeta</summary>
+   <div class="bk"><p>${esc(o.reverso)}</p><hr>
+    <span class="mono" style="color:var(--soft);font-size:12px">Notas de cata</span>
+    <div class="notes">${esc(o.notas)}</div>
+    <div class="data">${o.datos.map((x,i)=>`<div><span class="mono">${LAB[i]}</span>${esc(x)}</div>`).join("")}</div></div>
+  </details>
+  <div class="wh" data-n="${o.n}">
+   <span class="mono">Tu rueda</span>
+   <div class="tabs" role="tablist" aria-label="Fase de la cata">${FASES.map(f=>`<button role="tab" data-f="${f[0]}">${f[1]}</button>`).join("")}</div>
+   <div class="fig"><svg viewBox="-215 -215 430 430" aria-label="Rueda de sabores de la noche ${o.n}"></svg></div>
+   <p class="cap" aria-live="polite"></p>
+   <div class="seg" data-k="cuerpo"><span class="mono">Cuerpo</span>${["Ligero","Medio","Denso"].map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div>
+   <div class="seg" data-k="largo"><span class="mono">Final</span>${["Corto","Medio","Largo"].map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div>
+   <div class="acts"><button class="sp" aria-expanded="false">Ver spoiler</button><button class="clear">Borrar esta fase</button></div>
+   <div class="spoil" hidden><span class="mono">Lo que suele encontrar la gente</span><p></p></div>
+  </div>
+ </div>
+</article>`).join("");
+
+/* wheel */
+const R0=34,R1=122,N=12,STEP=(R1-R0)/3;
+const pt=(r,a)=>[(r*Math.sin(a)).toFixed(1),(-r*Math.cos(a)).toFixed(1)];
+const wedge=(r0,r1,a0,a1)=>{const p=[pt(r1,a0),pt(r1,a1),pt(r0,a1),pt(r0,a0)];return `M${p[0]}A${r1},${r1} 0 0 1 ${p[1]}L${p[2]}A${r0},${r0} 0 0 0 ${p[3]}Z`};
+const arc=(r,a0,a1)=>{const p=[pt(r,a0),pt(r,a1)];return `M${p[0]}A${r},${r} 0 0 1 ${p[1]}`};
+function draw(n){
+ const o=NOCHES[n-1],s=st(n),box=document.querySelector(`.wh[data-n="${n}"]`),svg=box.querySelector("svg"),f=s.fase,ref=o[f];
+ const da=2*Math.PI/N,gap=.012;let h="";
+ for(let r=1;r<=3;r++)h+=`<circle r="${R0+STEP*r}" fill="none" stroke="#C9BBA2" stroke-width="1"/>`;
+ for(let i=0;i<N;i++){
+  const a0=i*da-da/2+gap,a1=(i+1)*da-da/2-gap,v=s[f][i];
+  h+=`<path class="sec" data-i="${i}" d="${wedge(R0,R1,a0,a1)}" fill="${o.c}" fill-opacity=".06" role="button" tabindex="0" aria-label="${CATS[i][0]}: ${v?NIVEL[v]:"nada"}"/>`;
+  if(v)h+=`<path d="${wedge(R0,R0+STEP*v,a0,a1)}" fill="${o.c}" fill-opacity="${.4+.2*v}" pointer-events="none"/>`;
+  if(s.spoiler&&ref.v[i])h+=`<path d="${arc(R0+STEP*ref.v[i],a0,a1)}" fill="none" stroke="#2A1D14" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round" pointer-events="none"/>`;
+  const am=(a0+a1)/2,sn=Math.sin(am),[lx,ly]=pt(R1+24,am),side=Math.abs(sn)<.3?0:(sn>0?1:-1);
+  h+=`<text class="lbl" x="${(+lx-side*8).toFixed(1)}" y="${(+ly+5).toFixed(1)}" text-anchor="${side?(side>0?"start":"end"):"middle"}" pointer-events="none">${CATS[i][0]}</text>`;
+ }
+ h+=`<circle r="${R0-4}" fill="#F2E9D8" stroke="#C9BBA2"/><text y="6" text-anchor="middle" style="font:500 17px Fraunces,Georgia,serif;fill:#2A1D14">${FASES.find(x=>x[0]===f)[1]}</text>`;
+ svg.innerHTML=h;
+ box.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.f===f));
+ box.querySelector('.seg[data-k="cuerpo"]').hidden=f!=="boca";
+ box.querySelector('.seg[data-k="largo"]').hidden=f!=="final";
+ box.querySelectorAll(".seg").forEach(g=>{const k=g.dataset.k;g.querySelectorAll("button").forEach(b=>{
+  b.setAttribute("aria-pressed",s[k]===b.dataset.v);b.classList.toggle("ref",!!s.spoiler&&ref[k]===b.dataset.v)})});
+ const sp=box.querySelector(".sp");sp.textContent=s.spoiler?"Ocultar spoiler":"Ver spoiler";sp.setAttribute("aria-expanded",s.spoiler);
+ const pane=box.querySelector(".spoil");pane.hidden=!s.spoiler;
+ pane.querySelector("p").textContent=ref.t.charAt(0).toUpperCase()+ref.t.slice(1)+"."+(f==="boca"?` Cuerpo: ${ref.cuerpo.toLowerCase()}.`:"")+(f==="final"?` Final: ${ref.largo.toLowerCase()}.`:"");
+ const cap=box.querySelector(".cap"),li=ui[n];
+ if(li==null)cap.innerHTML=f==="nariz"?"Toca una porción de la rueda: un toque es poco, dos es medio, tres es mucho, y el cuarto la borra.":"¿Qué cambió frente a la "+(f==="boca"?"nariz":"boca")+"? Toca la rueda.";
+ else{const v=s[f][li];cap.innerHTML=`<b>${CATS[li][0]}</b> · ${v?NIVEL[v]:"borrado"}<br>${CATS[li][1]}`}
+}
+for(const o of NOCHES)draw(o.n);
+
+const vid=document.getElementById("pour");
+if(vid){const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(calm){vid.controls=true}
+ else if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{for(const en of es){if(en.isIntersecting){const p=vid.play();if(p&&p.catch)p.catch(()=>{vid.controls=true})}else vid.pause()}},{threshold:.35});io.observe(vid)}
+ else{vid.autoplay=true}}
+const root=document.getElementById("nights");
+root.addEventListener("click",e=>{
+ const box=e.target.closest(".wh");if(!box)return;const n=+box.dataset.n,s=st(n);
+ const sec=e.target.closest(".sec"),tab=e.target.closest(".tabs button"),seg=e.target.closest(".seg button");
+ if(sec){const i=+sec.dataset.i;s[s.fase][i]=(s[s.fase][i]+1)%4;ui[n]=i}
+ else if(tab){s.fase=tab.dataset.f;ui[n]=null}
+ else if(seg){const k=seg.closest(".seg").dataset.k;s[k]=s[k]===seg.dataset.v?"":seg.dataset.v}
+ else if(e.target.closest(".sp"))s.spoiler=!s.spoiler;
+ else if(e.target.closest(".clear")){s[s.fase]=Array(12).fill(0);if(s.fase==="boca")s.cuerpo="";if(s.fase==="final")s.largo="";ui[n]=null}
+ else return;
+ save();draw(n);
+});
+root.addEventListener("keydown",e=>{
+ if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("sec")){e.preventDefault();
+  const n=e.target.closest(".wh").dataset.n,i=e.target.dataset.i;e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));
+  requestAnimationFrame(()=>document.querySelector(`.wh[data-n="${n}"] .sec[data-i="${i}"]`)?.focus())}
+});
+}
+</script>
+</body>
+</html>
